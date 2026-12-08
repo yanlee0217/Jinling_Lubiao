@@ -1,0 +1,261 @@
+{
+ "status": "DRAFT: awaiting human review and freeze (HT-04). Only stations, rail stations and districts could be sourced from Wikidata. Streets, junctions and metro lines have no Wikidata coordinates and must be added by the human from a non-OSM source.",
+ "tolerance_m": {
+  "default": 150,
+  "admin": 8000
+ },
+ "source": "Wikidata SPARQL 2026-12-08 (coordinates and zh labels); not OSM",
+ "features": [
+  {
+   "id": "wd:Q6127265",
+   "kind": "metro_station",
+   "name_zh": "新街口站",
+   "lngLat": [
+    118.7788,
+    32.0438
+   ],
+   "source": "Wikidata"
+  },
+  {
+   "id": "wd:Q338777",
+   "kind": "metro_station",
+   "name_zh": "鼓楼站",
+   "lngLat": [
+    118.77845,
+    32.06073
+   ],
+   "source": "Wikidata"
+  },
+  {
+   "id": "wd:Q15614548",
+   "kind": "metro_station",
+   "name_zh": "大行宫站",
+   "lngLat": [
+    118.7895,
+    32.0431
+   ],
+   "source": "Wikidata"
+  },
+  {
+   "id": "wd:Q429151",
+   "kind": "metro_station",
+   "name_zh": "玄武门站",
+   "lngLat": [
+    118.779,
+    32.0724
+   ],
+   "source": "Wikidata"
+  },
+  {
+   "id": "wd:Q17023743",
+   "kind": "metro_station",
+   "name_zh": "夫子庙站",
+   "lngLat": [
+    118.78577,
+    32.02631
+   ],
+   "source": "Wikidata"
+  },
+  {
+   "id": "wd:Q10872516",
+   "kind": "metro_station",
+   "name_zh": "中华门站",
+   "lngLat": [
+    118.7693,
+    32.0088
+   ],
+   "source": "Wikidata"
+  },
+  {
+   "id": "wd:Q8071219",
+   "kind": "metro_station",
+   "name_zh": "珠江路站",
+   "lngLat": [
+    118.77886,
+    32.05257
+   ],
+   "source": "Wikidata"
+  },
+  {
+   "id": "wd:Q7418989",
+   "kind": "metro_station",
+   "name_zh": "三山街站",
+   "lngLat": [
+    118.7763,
+    32.025
+   ],
+   "source": "Wikidata"
+  },
+  {
+   "id": "wd:Q2657084",
+   "kind": "metro_station",
+   "name_zh": "凤起路站",
+   "lngLat": [
+    120.159076,
+    30.263967
+   ],
+   "source": "Wikidata"
+  },
+  {
+   "id": "wd:Q2657091",
+   "kind": "metro_station",
+   "name_zh": "武林广场站",
+   "lngLat": [
+    120.159711111,
+    30.274808333
+   ],
+   "source": "Wikidata"
+  },
+  {
+   "id": "wd:Q2657110",
+   "kind": "metro_station",
+   "name_zh": "龙翔桥站",
+   "lngLat": [
+    120.1593,
+    30.2571
+   ],
+   "source": "Wikidata"
+  },
+  {
+   "id": "wd:Q15889645",
+   "kind": "metro_station",
+   "name_zh": "钱江路站",
+   "lngLat": [
+    120.2079,
+    30.2585
+   ],
+   "source": "Wikidata"
+  },
+  {
+   "id": "wd:Q15955533",
+   "kind": "metro_station",
+   "name_zh": "火车东站站",
+   "lngLat": [
+    120.20935,
+    30.294163888
+   ],
+   "source": "Wikidata"
+  },
+  {
+   "id": "wd:Q5925968",
+   "kind": "hsr_station",
+   "name_zh": "南京南站",
+   "lngLat": [
+    118.7925,
+    31.97055556
+   ],
+   "source": "Wikidata"
+  },
+  {
+   "id": "wd:Q10906879",
+   "kind": "hsr_station",
+   "name_zh": "南京站",
+   "lngLat": [
+    118.7914,
+    32.089
+   ],
+   "source": "Wikidata"
+  },
+  {
+   "id": "wd:Q5648115",
+   "kind": "hsr_station",
+   "name_zh": "杭州东站",
+   "lngLat": [
+    120.2083755,
+    30.2932929
+   ],
+   "source": "Wikidata"
+  },
+  {
+   "id": "wd:Q155441",
+   "kind": "admin",
+   "name_zh": "西湖区",
+   "lngLat": [
+    120.12549,
+    30.2619
+   ],
+   "source": "Wikidata"
+  },
+  {
+   "id": "wd:Q589343",
+   "kind": "admin",
+   "name_zh": "玄武区",
+   "lngLat": [
+    118.79291,
+    32.05042
+   ],
+   "source": "Wikidata"
+  },
+  {
+   "id": "wd:Q863888",
+   "kind": "admin",
+   "name_zh": "滨江区",
+   "lngLat": [
+    120.20747,
+    30.21082
+   ],
+   "source": "Wikidata"
+  },
+  {
+   "id": "wd:Q1197681",
+   "kind": "admin",
+   "name_zh": "雨花台区",
+   "lngLat": [
+    118.77479,
+    31.9941
+   ],
+   "source": "Wikidata"
+  },
+  {
+   "id": "wd:Q1197696",
+   "kind": "admin",
+   "name_zh": "建邺区",
+   "lngLat": [
+    118.7613,
+    32.03308
+   ],
+   "source": "Wikidata"
+  },
+  {
+   "id": "wd:Q1331311",
+   "kind": "admin",
+   "name_zh": "江宁区",
+   "lngLat": [
+    118.83492,
+    31.95478
+   ],
+   "source": "Wikidata"
+  },
+  {
+   "id": "wd:Q1337224",
+   "kind": "admin",
+   "name_zh": "秦淮区",
+   "lngLat": [
+    118.79365,
+    32.0133
+   ],
+   "source": "Wikidata"
+  },
+  {
+   "id": "wd:Q1361584",
+   "kind": "admin",
+   "name_zh": "拱墅区",
+   "lngLat": [
+    120.13736,
+    30.32203
+   ],
+   "source": "Wikidata"
+  },
+  {
+   "id": "wd:Q1361610",
+   "kind": "admin",
+   "name_zh": "上城区",
+   "lngLat": [
+    120.16463,
+    30.24494
+   ],
+   "source": "Wikidata"
+  }
+ ],
+ "notes": "admin tolerance is 3 km because Wikidata gives a district centre point, not the label position."
+}

@@ -10,5 +10,11 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.11"
+  },
+  "dependencies": {
+    "@lubiao/schema": "workspace:*",
+    "@mapbox/vector-tile": "^3.0.0",
+    "pbf": "^5.2.1",
+    "pmtiles": "^4.5.0"
   }
 }
