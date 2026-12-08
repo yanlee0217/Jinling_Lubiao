@@ -2,7 +2,7 @@
 
 Definition of Done (D-041). A task is done only when all hold, with evidence from a run in the same session:
 
-1. `pnpm spec:lint` passes: no dangling `D-`/`REQ-` IDs, every requirement has a verification, every test cites a requirement.
+1. (Paused by the human, 2026-12-08) `pnpm spec:lint` is not a gate for now; the script stays and can be re-enabled.
 2. The task's tests were seen failing before the code and passing after.
 3. No test points at a production origin (D-042).
 4. Any dependency outside the D-012 list has a one-line justification in `docs/PROGRESS.md`.
