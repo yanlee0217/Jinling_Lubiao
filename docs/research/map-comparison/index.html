@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map source comparison: Nanjing &amp; Hangzhou</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", "Noto Sans", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; color: #222; background: #fafafa; margin: 0; line-height: 1.5; }
+  main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.8em; margin: 0 0 8px; }
+  h2 { font-size: 1.35em; margin: 0 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .intro { color: #444; }
+  .takeaways { background: #fff8e1; border: 1px solid #f0d78c; border-radius: 6px; padding: 12px 18px; margin: 20px 0; }
+  .takeaways h2 { border: none; margin-top: 0; font-size: 1.15em; }
+  .takeaways ul { margin: 0; padding-left: 20px; }
+  nav.toc { background: #fff; border: 1px solid #e2e2e2; border-radius: 6px; padding: 12px 18px; margin-bottom: 24px; }
+  nav.toc h2 { border: none; font-size: 1.1em; margin-top: 0; }
+  nav.toc ol { margin: 0; padding-left: 22px; }
+  .zoom-note { color: #777; font-size: 0.85em; font-weight: normal; }
+  .count { color: #999; font-size: 0.85em; }
+  section { background: #fff; border: 1px solid #e2e2e2; border-radius: 6px; padding: 16px 18px; margin-bottom: 28px; }
+  .summary { color: #333; }
+  .amap-line { color: #666; font-size: 0.9em; margin-top: -4px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .tile { margin: 0; }
+  .tile img { width: 100%; height: auto; display: block; border: 1px solid #ccc; border-radius: 4px; background: #eee; cursor: zoom-in; }
+  .tile figcaption { font-size: 0.88em; color: #444; margin-top: 4px; }
+  .tile.other figcaption { color: #777; font-style: italic; }
+  .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.88); display: none; align-items: center; justify-content: center; z-index: 10; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 96vw; max-height: 94vh; box-shadow: 0 0 20px #000; }
+  footer { color: #555; font-size: 0.9em; border-top: 1px solid #ddd; margin-top: 32px; padding-top: 12px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Map source comparison: Nanjing &amp; Hangzhou</h1>
+<p class="intro">Side-by-side map renders of ten scenes in Nanjing and Hangzhou, from open-source vector styles and matplotlib diagnostics to Amap (and other commercial) raster tiles. Each scene lists the same sources so differences in labels, metro lines, paths and POIs can be checked directly. Click any image to view it full size.</p>
+
+<div class="takeaways">
+  <h2>Takeaways</h2>
+  <ul>
+    <li>OSM data is semantically sufficient: the full OSM render shows metro lines, station entrances and bike stations that the default styles drop.</li>
+    <li>Main gaps are Protomaps styling: metro lines are unstyled, and stations/entrances only appear from z16.</li>
+    <li>No source names the 'A路与B路' style junctions.</li>
+    <li>English names are uneven: Nanjing roads about 18%, Hangzhou about 68%.</li>
+  </ul>
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+        <li><a href="#nj_xinjiekou">新街口 (Xinjiekou), Nanjing</a> <span class="zoom-note">[default zoom]</span> <span class="count">(9 images)</span></li>
+    <li><a href="#nj_south_station">南京南站 (Nanjing South Station), Nanjing</a> <span class="zoom-note">[z14.5]</span> <span class="count">(9 images)</span></li>
+    <li><a href="#nj_south_station_z16">南京南站 (Nanjing South Station), Nanjing</a> <span class="zoom-note">[z16]</span> <span class="count">(9 images)</span></li>
+    <li><a href="#nj_xuanwu_lake">玄武湖 (Xuanwu Lake), Nanjing</a> <span class="zoom-note">[default zoom]</span> <span class="count">(9 images)</span></li>
+    <li><a href="#nj_zijinshan">紫金山 (Purple Mountain), Nanjing</a> <span class="zoom-note">[OMT at z13.5]</span> <span class="count">(9 images)</span></li>
+    <li><a href="#nj_fuzimiao">夫子庙 (Fuzimiao), Nanjing</a> <span class="zoom-note">[default zoom]</span> <span class="count">(8 images)</span></li>
+    <li><a href="#hz_east_station">杭州东站 (Hangzhou East Station), Hangzhou</a> <span class="zoom-note">[default zoom]</span> <span class="count">(9 images)</span></li>
+    <li><a href="#hz_east_station_z16">杭州东站 (Hangzhou East Station), Hangzhou</a> <span class="zoom-note">[z16]</span> <span class="count">(9 images)</span></li>
+    <li><a href="#hz_westlake_hills">西湖群山 (Westlake Hills), Hangzhou</a> <span class="zoom-note">[default zoom]</span> <span class="count">(9 images)</span></li>
+    <li><a href="#hz_qiantang_cycle">钱塘江骑行 (Qiantang River Cycle Route), Hangzhou</a> <span class="zoom-note">[default zoom]</span> <span class="count">(9 images)</span></li>
+  </ol>
+</nav>
+
+<section id="nj_xinjiekou">
+  <h2>新街口 (Xinjiekou), Nanjing <span class="zoom-note">[default zoom]</span></h2>
+  <p class="summary">Protomaps shows clean zh+en street names, many POIs, a station icon for 大行宫, but NO visible metro line. OpenMapTiles is busier with English street names and 3D buildings but no metro line. OSM full shows metro lines 1/2/3 in route colour and entrances labelled up to #24. Overture has plenty of brand POIs but heavy chain duplicates and no entrances.</p>
+  <p class="amap-line"><strong>Amap: see images</strong></p>
+  <div class="grid">
+        <figure class="tile"><a href="img/nj_xinjiekou__protomaps.png" class="zoom" title="Click to open full size"><img src="img/nj_xinjiekou__protomaps.png" alt="新街口 (Xinjiekou), Nanjing - Protomaps" loading="lazy"></a><figcaption>Protomaps</figcaption></figure>
+    <figure class="tile"><a href="img/nj_xinjiekou__openmaptiles_ofm.png" class="zoom" title="Click to open full size"><img src="img/nj_xinjiekou__openmaptiles_ofm.png" alt="新街口 (Xinjiekou), Nanjing - OpenMapTiles / OpenFreeMap" loading="lazy"></a><figcaption>OpenMapTiles / OpenFreeMap</figcaption></figure>
+    <figure class="tile"><a href="img/nj_xinjiekou__osm.png" class="zoom" title="Click to open full size"><img src="img/nj_xinjiekou__osm.png" alt="新街口 (Xinjiekou), Nanjing - OSM full" loading="lazy"></a><figcaption>OSM full</figcaption></figure>
+    <figure class="tile"><a href="img/nj_xinjiekou__overture.png" class="zoom" title="Click to open full size"><img src="img/nj_xinjiekou__overture.png" alt="新街口 (Xinjiekou), Nanjing - Overture" loading="lazy"></a><figcaption>Overture</figcaption></figure>
+    <figure class="tile"><a href="img/nj_xinjiekou__amap.png" class="zoom" title="Click to open full size"><img src="img/nj_xinjiekou__amap.png" alt="新街口 (Xinjiekou), Nanjing - Amap zh" loading="lazy"></a><figcaption>Amap zh</figcaption></figure>
+    <figure class="tile"><a href="img/nj_xinjiekou__amap_en.png" class="zoom" title="Click to open full size"><img src="img/nj_xinjiekou__amap_en.png" alt="新街口 (Xinjiekou), Nanjing - Amap en" loading="lazy"></a><figcaption>Amap en</figcaption></figure>
+    <figure class="tile other"><a href="img/nj_xinjiekou__baidu.png" class="zoom" title="Click to open full size"><img src="img/nj_xinjiekou__baidu.png" alt="新街口 (Xinjiekou), Nanjing - Baidu (other commercial)" loading="lazy"></a><figcaption>Baidu (other commercial)</figcaption></figure>
+    <figure class="tile other"><a href="img/nj_xinjiekou__tencent.png" class="zoom" title="Click to open full size"><img src="img/nj_xinjiekou__tencent.png" alt="新街口 (Xinjiekou), Nanjing - Tencent (other commercial)" loading="lazy"></a><figcaption>Tencent (other commercial)</figcaption></figure>
+    <figure class="tile other"><a href="img/nj_xinjiekou__google.png" class="zoom" title="Click to open full size"><img src="img/nj_xinjiekou__google.png" alt="新街口 (Xinjiekou), Nanjing - Google (other commercial)" loading="lazy"></a><figcaption>Google (other commercial)</figcaption></figure>
+  </div>
+</section>
+<section id="nj_south_station">
+  <h2>南京南站 (Nanjing South Station), Nanjing <span class="zoom-note">[z14.5]</span></h2>
+  <p class="summary">At z14.5 Protomaps and OMT show no station name and no metro; Protomaps stations/entrances start at min_zoom 16 and subway lines at 15. At z16 Protomaps labels 南京南站 / Nanjing South Railway Station but still draws no metro. OSM full shows metro lines 1, S1/S3, 6 plus the station.</p>
+  <p class="amap-line"><strong>Amap: see images</strong></p>
+  <div class="grid">
+        <figure class="tile"><a href="img/nj_south_station__protomaps.png" class="zoom" title="Click to open full size"><img src="img/nj_south_station__protomaps.png" alt="南京南站 (Nanjing South Station), Nanjing - Protomaps" loading="lazy"></a><figcaption>Protomaps</figcaption></figure>
+    <figure class="tile"><a href="img/nj_south_station__openmaptiles_ofm.png" class="zoom" title="Click to open full size"><img src="img/nj_south_station__openmaptiles_ofm.png" alt="南京南站 (Nanjing South Station), Nanjing - OpenMapTiles / OpenFreeMap" loading="lazy"></a><figcaption>OpenMapTiles / OpenFreeMap</figcaption></figure>
+    <figure class="tile"><a href="img/nj_south_station__osm.png" class="zoom" title="Click to open full size"><img src="img/nj_south_station__osm.png" alt="南京南站 (Nanjing South Station), Nanjing - OSM full" loading="lazy"></a><figcaption>OSM full</figcaption></figure>
+    <figure class="tile"><a href="img/nj_south_station__overture.png" class="zoom" title="Click to open full size"><img src="img/nj_south_station__overture.png" alt="南京南站 (Nanjing South Station), Nanjing - Overture" loading="lazy"></a><figcaption>Overture</figcaption></figure>
+    <figure class="tile"><a href="img/nj_south_station__amap.png" class="zoom" title="Click to open full size"><img src="img/nj_south_station__amap.png" alt="南京南站 (Nanjing South Station), Nanjing - Amap zh" loading="lazy"></a><figcaption>Amap zh</figcaption></figure>
+    <figure class="tile"><a href="img/nj_south_station__amap_en.png" class="zoom" title="Click to open full size"><img src="img/nj_south_station__amap_en.png" alt="南京南站 (Nanjing South Station), Nanjing - Amap en" loading="lazy"></a><figcaption>Amap en</figcaption></figure>
+    <figure class="tile other"><a href="img/nj_south_station__baidu.png" class="zoom" title="Click to open full size"><img src="img/nj_south_station__baidu.png" alt="南京南站 (Nanjing South Station), Nanjing - Baidu (other commercial)" loading="lazy"></a><figcaption>Baidu (other commercial)</figcaption></figure>
+    <figure class="tile other"><a href="img/nj_south_station__tencent.png" class="zoom" title="Click to open full size"><img src="img/nj_south_station__tencent.png" alt="南京南站 (Nanjing South Station), Nanjing - Tencent (other commercial)" loading="lazy"></a><figcaption>Tencent (other commercial)</figcaption></figure>
+    <figure class="tile other"><a href="img/nj_south_station__google.png" class="zoom" title="Click to open full size"><img src="img/nj_south_station__google.png" alt="南京南站 (Nanjing South Station), Nanjing - Google (other commercial)" loading="lazy"></a><figcaption>Google (other commercial)</figcaption></figure>
+  </div>
+</section>
+<section id="nj_south_station_z16">
+  <h2>南京南站 (Nanjing South Station), Nanjing <span class="zoom-note">[z16]</span></h2>
+  <p class="summary">At z14.5 Protomaps and OMT show no station name and no metro; Protomaps stations/entrances start at min_zoom 16 and subway lines at 15. At z16 Protomaps labels 南京南站 / Nanjing South Railway Station but still draws no metro. OSM full shows metro lines 1, S1/S3, 6 plus the station.</p>
+  <p class="amap-line"><strong>Amap: see images</strong></p>
+  <div class="grid">
+        <figure class="tile"><a href="img/nj_south_station_z16__protomaps.png" class="zoom" title="Click to open full size"><img src="img/nj_south_station_z16__protomaps.png" alt="南京南站 (Nanjing South Station), Nanjing - Protomaps" loading="lazy"></a><figcaption>Protomaps</figcaption></figure>
+    <figure class="tile"><a href="img/nj_south_station_z16__openmaptiles_ofm.png" class="zoom" title="Click to open full size"><img src="img/nj_south_station_z16__openmaptiles_ofm.png" alt="南京南站 (Nanjing South Station), Nanjing - OpenMapTiles / OpenFreeMap" loading="lazy"></a><figcaption>OpenMapTiles / OpenFreeMap</figcaption></figure>
+    <figure class="tile"><a href="img/nj_south_station_z16__osm.png" class="zoom" title="Click to open full size"><img src="img/nj_south_station_z16__osm.png" alt="南京南站 (Nanjing South Station), Nanjing - OSM full" loading="lazy"></a><figcaption>OSM full</figcaption></figure>
+    <figure class="tile"><a href="img/nj_south_station_z16__overture.png" class="zoom" title="Click to open full size"><img src="img/nj_south_station_z16__overture.png" alt="南京南站 (Nanjing South Station), Nanjing - Overture" loading="lazy"></a><figcaption>Overture</figcaption></figure>
+    <figure class="tile"><a href="img/nj_south_station_z16__amap.png" class="zoom" title="Click to open full size"><img src="img/nj_south_station_z16__amap.png" alt="南京南站 (Nanjing South Station), Nanjing - Amap zh" loading="lazy"></a><figcaption>Amap zh</figcaption></figure>
+    <figure class="tile"><a href="img/nj_south_station_z16__amap_en.png" class="zoom" title="Click to open full size"><img src="img/nj_south_station_z16__amap_en.png" alt="南京南站 (Nanjing South Station), Nanjing - Amap en" loading="lazy"></a><figcaption>Amap en</figcaption></figure>
+    <figure class="tile other"><a href="img/nj_south_station_z16__baidu.png" class="zoom" title="Click to open full size"><img src="img/nj_south_station_z16__baidu.png" alt="南京南站 (Nanjing South Station), Nanjing - Baidu (other commercial)" loading="lazy"></a><figcaption>Baidu (other commercial)</figcaption></figure>
+    <figure class="tile other"><a href="img/nj_south_station_z16__tencent.png" class="zoom" title="Click to open full size"><img src="img/nj_south_station_z16__tencent.png" alt="南京南站 (Nanjing South Station), Nanjing - Tencent (other commercial)" loading="lazy"></a><figcaption>Tencent (other commercial)</figcaption></figure>
+    <figure class="tile other"><a href="img/nj_south_station_z16__google.png" class="zoom" title="Click to open full size"><img src="img/nj_south_station_z16__google.png" alt="南京南站 (Nanjing South Station), Nanjing - Google (other commercial)" loading="lazy"></a><figcaption>Google (other commercial)</figcaption></figure>
+  </div>
+</section>
+<section id="nj_xuanwu_lake">
+  <h2>玄武湖 (Xuanwu Lake), Nanjing <span class="zoom-note">[default zoom]</span></h2>
+  <p class="summary">All sources show lake, islands and park labels; no decisive difference (the lake needed a dedicated query in the OSM-full renderer).</p>
+  <p class="amap-line"><strong>Amap: see images</strong></p>
+  <div class="grid">
+        <figure class="tile"><a href="img/nj_xuanwu_lake__protomaps.png" class="zoom" title="Click to open full size"><img src="img/nj_xuanwu_lake__protomaps.png" alt="玄武湖 (Xuanwu Lake), Nanjing - Protomaps" loading="lazy"></a><figcaption>Protomaps</figcaption></figure>
+    <figure class="tile"><a href="img/nj_xuanwu_lake__openmaptiles_ofm.png" class="zoom" title="Click to open full size"><img src="img/nj_xuanwu_lake__openmaptiles_ofm.png" alt="玄武湖 (Xuanwu Lake), Nanjing - OpenMapTiles / OpenFreeMap" loading="lazy"></a><figcaption>OpenMapTiles / OpenFreeMap</figcaption></figure>
+    <figure class="tile"><a href="img/nj_xuanwu_lake__osm.png" class="zoom" title="Click to open full size"><img src="img/nj_xuanwu_lake__osm.png" alt="玄武湖 (Xuanwu Lake), Nanjing - OSM full" loading="lazy"></a><figcaption>OSM full</figcaption></figure>
+    <figure class="tile"><a href="img/nj_xuanwu_lake__overture.png" class="zoom" title="Click to open full size"><img src="img/nj_xuanwu_lake__overture.png" alt="玄武湖 (Xuanwu Lake), Nanjing - Overture" loading="lazy"></a><figcaption>Overture</figcaption></figure>
+    <figure class="tile"><a href="img/nj_xuanwu_lake__amap.png" class="zoom" title="Click to open full size"><img src="img/nj_xuanwu_lake__amap.png" alt="玄武湖 (Xuanwu Lake), Nanjing - Amap zh" loading="lazy"></a><figcaption>Amap zh</figcaption></figure>
+    <figure class="tile"><a href="img/nj_xuanwu_lake__amap_en.png" class="zoom" title="Click to open full size"><img src="img/nj_xuanwu_lake__amap_en.png" alt="玄武湖 (Xuanwu Lake), Nanjing - Amap en" loading="lazy"></a><figcaption>Amap en</figcaption></figure>
+    <figure class="tile other"><a href="img/nj_xuanwu_lake__baidu.png" class="zoom" title="Click to open full size"><img src="img/nj_xuanwu_lake__baidu.png" alt="玄武湖 (Xuanwu Lake), Nanjing - Baidu (other commercial)" loading="lazy"></a><figcaption>Baidu (other commercial)</figcaption></figure>
+    <figure class="tile other"><a href="img/nj_xuanwu_lake__tencent.png" class="zoom" title="Click to open full size"><img src="img/nj_xuanwu_lake__tencent.png" alt="玄武湖 (Xuanwu Lake), Nanjing - Tencent (other commercial)" loading="lazy"></a><figcaption>Tencent (other commercial)</figcaption></figure>
+    <figure class="tile other"><a href="img/nj_xuanwu_lake__google.png" class="zoom" title="Click to open full size"><img src="img/nj_xuanwu_lake__google.png" alt="玄武湖 (Xuanwu Lake), Nanjing - Google (other commercial)" loading="lazy"></a><figcaption>Google (other commercial)</figcaption></figure>
+  </div>
+</section>
+<section id="nj_zijinshan">
+  <h2>紫金山 (Purple Mountain), Nanjing <span class="zoom-note">[OMT at z13.5]</span></h2>
+  <p class="summary">Protomaps shows a faint path mesh and a few peak/garden labels; OMT shows almost nothing at z13.5; Overture shows about 32 sight labels (Ming Xiaoling, Linggu Temple, Sun Yat-sen Mausoleum) in en and zh.</p>
+  <p class="amap-line"><strong>Amap: see images</strong></p>
+  <div class="grid">
+        <figure class="tile"><a href="img/nj_zijinshan__protomaps.png" class="zoom" title="Click to open full size"><img src="img/nj_zijinshan__protomaps.png" alt="紫金山 (Purple Mountain), Nanjing - Protomaps" loading="lazy"></a><figcaption>Protomaps</figcaption></figure>
+    <figure class="tile"><a href="img/nj_zijinshan__openmaptiles_ofm.png" class="zoom" title="Click to open full size"><img src="img/nj_zijinshan__openmaptiles_ofm.png" alt="紫金山 (Purple Mountain), Nanjing - OpenMapTiles / OpenFreeMap" loading="lazy"></a><figcaption>OpenMapTiles / OpenFreeMap</figcaption></figure>
+    <figure class="tile"><a href="img/nj_zijinshan__osm.png" class="zoom" title="Click to open full size"><img src="img/nj_zijinshan__osm.png" alt="紫金山 (Purple Mountain), Nanjing - OSM full" loading="lazy"></a><figcaption>OSM full</figcaption></figure>
+    <figure class="tile"><a href="img/nj_zijinshan__overture.png" class="zoom" title="Click to open full size"><img src="img/nj_zijinshan__overture.png" alt="紫金山 (Purple Mountain), Nanjing - Overture" loading="lazy"></a><figcaption>Overture</figcaption></figure>
+    <figure class="tile"><a href="img/nj_zijinshan__amap.png" class="zoom" title="Click to open full size"><img src="img/nj_zijinshan__amap.png" alt="紫金山 (Purple Mountain), Nanjing - Amap zh" loading="lazy"></a><figcaption>Amap zh</figcaption></figure>
+    <figure class="tile"><a href="img/nj_zijinshan__amap_en.png" class="zoom" title="Click to open full size"><img src="img/nj_zijinshan__amap_en.png" alt="紫金山 (Purple Mountain), Nanjing - Amap en" loading="lazy"></a><figcaption>Amap en</figcaption></figure>
+    <figure class="tile other"><a href="img/nj_zijinshan__baidu.png" class="zoom" title="Click to open full size"><img src="img/nj_zijinshan__baidu.png" alt="紫金山 (Purple Mountain), Nanjing - Baidu (other commercial)" loading="lazy"></a><figcaption>Baidu (other commercial)</figcaption></figure>
+    <figure class="tile other"><a href="img/nj_zijinshan__tencent.png" class="zoom" title="Click to open full size"><img src="img/nj_zijinshan__tencent.png" alt="紫金山 (Purple Mountain), Nanjing - Tencent (other commercial)" loading="lazy"></a><figcaption>Tencent (other commercial)</figcaption></figure>
+    <figure class="tile other"><a href="img/nj_zijinshan__google.png" class="zoom" title="Click to open full size"><img src="img/nj_zijinshan__google.png" alt="紫金山 (Purple Mountain), Nanjing - Google (other commercial)" loading="lazy"></a><figcaption>Google (other commercial)</figcaption></figure>
+  </div>
+</section>
+<section id="nj_fuzimiao">
+  <h2>夫子庙 (Fuzimiao), Nanjing <span class="zoom-note">[default zoom]</span></h2>
+  <p class="summary">The render centre landed on the metro station and canal, not the food street; OSM is genuinely sparse here; no Overture panel (query too slow).</p>
+  <p class="amap-line"><strong>Amap: see images</strong></p>
+  <div class="grid">
+        <figure class="tile"><a href="img/nj_fuzimiao__protomaps.png" class="zoom" title="Click to open full size"><img src="img/nj_fuzimiao__protomaps.png" alt="夫子庙 (Fuzimiao), Nanjing - Protomaps" loading="lazy"></a><figcaption>Protomaps</figcaption></figure>
+    <figure class="tile"><a href="img/nj_fuzimiao__openmaptiles_ofm.png" class="zoom" title="Click to open full size"><img src="img/nj_fuzimiao__openmaptiles_ofm.png" alt="夫子庙 (Fuzimiao), Nanjing - OpenMapTiles / OpenFreeMap" loading="lazy"></a><figcaption>OpenMapTiles / OpenFreeMap</figcaption></figure>
+    <figure class="tile"><a href="img/nj_fuzimiao__osm.png" class="zoom" title="Click to open full size"><img src="img/nj_fuzimiao__osm.png" alt="夫子庙 (Fuzimiao), Nanjing - OSM full" loading="lazy"></a><figcaption>OSM full</figcaption></figure>
+    <figure class="tile"><a href="img/nj_fuzimiao__amap.png" class="zoom" title="Click to open full size"><img src="img/nj_fuzimiao__amap.png" alt="夫子庙 (Fuzimiao), Nanjing - Amap zh" loading="lazy"></a><figcaption>Amap zh</figcaption></figure>
+    <figure class="tile"><a href="img/nj_fuzimiao__amap_en.png" class="zoom" title="Click to open full size"><img src="img/nj_fuzimiao__amap_en.png" alt="夫子庙 (Fuzimiao), Nanjing - Amap en" loading="lazy"></a><figcaption>Amap en</figcaption></figure>
+    <figure class="tile other"><a href="img/nj_fuzimiao__baidu.png" class="zoom" title="Click to open full size"><img src="img/nj_fuzimiao__baidu.png" alt="夫子庙 (Fuzimiao), Nanjing - Baidu (other commercial)" loading="lazy"></a><figcaption>Baidu (other commercial)</figcaption></figure>
+    <figure class="tile other"><a href="img/nj_fuzimiao__tencent.png" class="zoom" title="Click to open full size"><img src="img/nj_fuzimiao__tencent.png" alt="夫子庙 (Fuzimiao), Nanjing - Tencent (other commercial)" loading="lazy"></a><figcaption>Tencent (other commercial)</figcaption></figure>
+    <figure class="tile other"><a href="img/nj_fuzimiao__google.png" class="zoom" title="Click to open full size"><img src="img/nj_fuzimiao__google.png" alt="夫子庙 (Fuzimiao), Nanjing - Google (other commercial)" loading="lazy"></a><figcaption>Google (other commercial)</figcaption></figure>
+  </div>
+</section>
+<section id="hz_east_station">
+  <h2>杭州东站 (Hangzhou East Station), Hangzhou <span class="zoom-note">[default zoom]</span></h2>
+  <p class="summary">OSM has a metro station 火车东站 and a separate rail node 杭州东; Protomaps shows only 火车东站 in frame, a naming trap for travellers. Metro lines are absent in Protomaps and OMT.</p>
+  <p class="amap-line"><strong>Amap: see images</strong></p>
+  <div class="grid">
+        <figure class="tile"><a href="img/hz_east_station__protomaps.png" class="zoom" title="Click to open full size"><img src="img/hz_east_station__protomaps.png" alt="杭州东站 (Hangzhou East Station), Hangzhou - Protomaps" loading="lazy"></a><figcaption>Protomaps</figcaption></figure>
+    <figure class="tile"><a href="img/hz_east_station__openmaptiles_ofm.png" class="zoom" title="Click to open full size"><img src="img/hz_east_station__openmaptiles_ofm.png" alt="杭州东站 (Hangzhou East Station), Hangzhou - OpenMapTiles / OpenFreeMap" loading="lazy"></a><figcaption>OpenMapTiles / OpenFreeMap</figcaption></figure>
+    <figure class="tile"><a href="img/hz_east_station__osm.png" class="zoom" title="Click to open full size"><img src="img/hz_east_station__osm.png" alt="杭州东站 (Hangzhou East Station), Hangzhou - OSM full" loading="lazy"></a><figcaption>OSM full</figcaption></figure>
+    <figure class="tile"><a href="img/hz_east_station__overture.png" class="zoom" title="Click to open full size"><img src="img/hz_east_station__overture.png" alt="杭州东站 (Hangzhou East Station), Hangzhou - Overture" loading="lazy"></a><figcaption>Overture</figcaption></figure>
+    <figure class="tile"><a href="img/hz_east_station__amap.png" class="zoom" title="Click to open full size"><img src="img/hz_east_station__amap.png" alt="杭州东站 (Hangzhou East Station), Hangzhou - Amap zh" loading="lazy"></a><figcaption>Amap zh</figcaption></figure>
+    <figure class="tile"><a href="img/hz_east_station__amap_en.png" class="zoom" title="Click to open full size"><img src="img/hz_east_station__amap_en.png" alt="杭州东站 (Hangzhou East Station), Hangzhou - Amap en" loading="lazy"></a><figcaption>Amap en</figcaption></figure>
+    <figure class="tile other"><a href="img/hz_east_station__baidu.png" class="zoom" title="Click to open full size"><img src="img/hz_east_station__baidu.png" alt="杭州东站 (Hangzhou East Station), Hangzhou - Baidu (other commercial)" loading="lazy"></a><figcaption>Baidu (other commercial)</figcaption></figure>
+    <figure class="tile other"><a href="img/hz_east_station__tencent.png" class="zoom" title="Click to open full size"><img src="img/hz_east_station__tencent.png" alt="杭州东站 (Hangzhou East Station), Hangzhou - Tencent (other commercial)" loading="lazy"></a><figcaption>Tencent (other commercial)</figcaption></figure>
+    <figure class="tile other"><a href="img/hz_east_station__google.png" class="zoom" title="Click to open full size"><img src="img/hz_east_station__google.png" alt="杭州东站 (Hangzhou East Station), Hangzhou - Google (other commercial)" loading="lazy"></a><figcaption>Google (other commercial)</figcaption></figure>
+  </div>
+</section>
+<section id="hz_east_station_z16">
+  <h2>杭州东站 (Hangzhou East Station), Hangzhou <span class="zoom-note">[z16]</span></h2>
+  <p class="summary">OSM has a metro station 火车东站 and a separate rail node 杭州东; Protomaps shows only 火车东站 in frame, a naming trap for travellers. Metro lines are absent in Protomaps and OMT.</p>
+  <p class="amap-line"><strong>Amap: see images</strong></p>
+  <div class="grid">
+        <figure class="tile"><a href="img/hz_east_station_z16__protomaps.png" class="zoom" title="Click to open full size"><img src="img/hz_east_station_z16__protomaps.png" alt="杭州东站 (Hangzhou East Station), Hangzhou - Protomaps" loading="lazy"></a><figcaption>Protomaps</figcaption></figure>
+    <figure class="tile"><a href="img/hz_east_station_z16__openmaptiles_ofm.png" class="zoom" title="Click to open full size"><img src="img/hz_east_station_z16__openmaptiles_ofm.png" alt="杭州东站 (Hangzhou East Station), Hangzhou - OpenMapTiles / OpenFreeMap" loading="lazy"></a><figcaption>OpenMapTiles / OpenFreeMap</figcaption></figure>
+    <figure class="tile"><a href="img/hz_east_station_z16__osm.png" class="zoom" title="Click to open full size"><img src="img/hz_east_station_z16__osm.png" alt="杭州东站 (Hangzhou East Station), Hangzhou - OSM full" loading="lazy"></a><figcaption>OSM full</figcaption></figure>
+    <figure class="tile"><a href="img/hz_east_station_z16__overture.png" class="zoom" title="Click to open full size"><img src="img/hz_east_station_z16__overture.png" alt="杭州东站 (Hangzhou East Station), Hangzhou - Overture" loading="lazy"></a><figcaption>Overture</figcaption></figure>
+    <figure class="tile"><a href="img/hz_east_station_z16__amap.png" class="zoom" title="Click to open full size"><img src="img/hz_east_station_z16__amap.png" alt="杭州东站 (Hangzhou East Station), Hangzhou - Amap zh" loading="lazy"></a><figcaption>Amap zh</figcaption></figure>
+    <figure class="tile"><a href="img/hz_east_station_z16__amap_en.png" class="zoom" title="Click to open full size"><img src="img/hz_east_station_z16__amap_en.png" alt="杭州东站 (Hangzhou East Station), Hangzhou - Amap en" loading="lazy"></a><figcaption>Amap en</figcaption></figure>
+    <figure class="tile other"><a href="img/hz_east_station_z16__baidu.png" class="zoom" title="Click to open full size"><img src="img/hz_east_station_z16__baidu.png" alt="杭州东站 (Hangzhou East Station), Hangzhou - Baidu (other commercial)" loading="lazy"></a><figcaption>Baidu (other commercial)</figcaption></figure>
+    <figure class="tile other"><a href="img/hz_east_station_z16__tencent.png" class="zoom" title="Click to open full size"><img src="img/hz_east_station_z16__tencent.png" alt="杭州东站 (Hangzhou East Station), Hangzhou - Tencent (other commercial)" loading="lazy"></a><figcaption>Tencent (other commercial)</figcaption></figure>
+    <figure class="tile other"><a href="img/hz_east_station_z16__google.png" class="zoom" title="Click to open full size"><img src="img/hz_east_station_z16__google.png" alt="杭州东站 (Hangzhou East Station), Hangzhou - Google (other commercial)" loading="lazy"></a><figcaption>Google (other commercial)</figcaption></figure>
+  </div>
+</section>
+<section id="hz_westlake_hills">
+  <h2>西湖群山 (Westlake Hills), Hangzhou <span class="zoom-note">[default zoom]</span></h2>
+  <p class="summary">Protomaps has a dense faint trail mesh plus village and peak labels; OMT hides almost all paths; Overture is best for temples and tea sites; named trails exist (西山游步道, 北高峰登山道, 凤凰山登山道).</p>
+  <p class="amap-line"><strong>Amap: see images</strong></p>
+  <div class="grid">
+        <figure class="tile"><a href="img/hz_westlake_hills__protomaps.png" class="zoom" title="Click to open full size"><img src="img/hz_westlake_hills__protomaps.png" alt="西湖群山 (Westlake Hills), Hangzhou - Protomaps" loading="lazy"></a><figcaption>Protomaps</figcaption></figure>
+    <figure class="tile"><a href="img/hz_westlake_hills__openmaptiles_ofm.png" class="zoom" title="Click to open full size"><img src="img/hz_westlake_hills__openmaptiles_ofm.png" alt="西湖群山 (Westlake Hills), Hangzhou - OpenMapTiles / OpenFreeMap" loading="lazy"></a><figcaption>OpenMapTiles / OpenFreeMap</figcaption></figure>
+    <figure class="tile"><a href="img/hz_westlake_hills__osm.png" class="zoom" title="Click to open full size"><img src="img/hz_westlake_hills__osm.png" alt="西湖群山 (Westlake Hills), Hangzhou - OSM full" loading="lazy"></a><figcaption>OSM full</figcaption></figure>
+    <figure class="tile"><a href="img/hz_westlake_hills__overture.png" class="zoom" title="Click to open full size"><img src="img/hz_westlake_hills__overture.png" alt="西湖群山 (Westlake Hills), Hangzhou - Overture" loading="lazy"></a><figcaption>Overture</figcaption></figure>
+    <figure class="tile"><a href="img/hz_westlake_hills__amap.png" class="zoom" title="Click to open full size"><img src="img/hz_westlake_hills__amap.png" alt="西湖群山 (Westlake Hills), Hangzhou - Amap zh" loading="lazy"></a><figcaption>Amap zh</figcaption></figure>
+    <figure class="tile"><a href="img/hz_westlake_hills__amap_en.png" class="zoom" title="Click to open full size"><img src="img/hz_westlake_hills__amap_en.png" alt="西湖群山 (Westlake Hills), Hangzhou - Amap en" loading="lazy"></a><figcaption>Amap en</figcaption></figure>
+    <figure class="tile other"><a href="img/hz_westlake_hills__baidu.png" class="zoom" title="Click to open full size"><img src="img/hz_westlake_hills__baidu.png" alt="西湖群山 (Westlake Hills), Hangzhou - Baidu (other commercial)" loading="lazy"></a><figcaption>Baidu (other commercial)</figcaption></figure>
+    <figure class="tile other"><a href="img/hz_westlake_hills__tencent.png" class="zoom" title="Click to open full size"><img src="img/hz_westlake_hills__tencent.png" alt="西湖群山 (Westlake Hills), Hangzhou - Tencent (other commercial)" loading="lazy"></a><figcaption>Tencent (other commercial)</figcaption></figure>
+    <figure class="tile other"><a href="img/hz_westlake_hills__google.png" class="zoom" title="Click to open full size"><img src="img/hz_westlake_hills__google.png" alt="西湖群山 (Westlake Hills), Hangzhou - Google (other commercial)" loading="lazy"></a><figcaption>Google (other commercial)</figcaption></figure>
+  </div>
+</section>
+<section id="hz_qiantang_cycle">
+  <h2>钱塘江骑行 (Qiantang River Cycle Route), Hangzhou <span class="zoom-note">[default zoom]</span></h2>
+  <p class="summary">OSM full and Overture show 25-26 labelled public-bike stations; Protomaps keeps 610 bicycle_rental points in the Hangzhou core but default styles draw few.</p>
+  <p class="amap-line"><strong>Amap: see images</strong></p>
+  <div class="grid">
+        <figure class="tile"><a href="img/hz_qiantang_cycle__protomaps.png" class="zoom" title="Click to open full size"><img src="img/hz_qiantang_cycle__protomaps.png" alt="钱塘江骑行 (Qiantang River Cycle Route), Hangzhou - Protomaps" loading="lazy"></a><figcaption>Protomaps</figcaption></figure>
+    <figure class="tile"><a href="img/hz_qiantang_cycle__openmaptiles_ofm.png" class="zoom" title="Click to open full size"><img src="img/hz_qiantang_cycle__openmaptiles_ofm.png" alt="钱塘江骑行 (Qiantang River Cycle Route), Hangzhou - OpenMapTiles / OpenFreeMap" loading="lazy"></a><figcaption>OpenMapTiles / OpenFreeMap</figcaption></figure>
+    <figure class="tile"><a href="img/hz_qiantang_cycle__osm.png" class="zoom" title="Click to open full size"><img src="img/hz_qiantang_cycle__osm.png" alt="钱塘江骑行 (Qiantang River Cycle Route), Hangzhou - OSM full" loading="lazy"></a><figcaption>OSM full</figcaption></figure>
+    <figure class="tile"><a href="img/hz_qiantang_cycle__overture.png" class="zoom" title="Click to open full size"><img src="img/hz_qiantang_cycle__overture.png" alt="钱塘江骑行 (Qiantang River Cycle Route), Hangzhou - Overture" loading="lazy"></a><figcaption>Overture</figcaption></figure>
+    <figure class="tile"><a href="img/hz_qiantang_cycle__amap.png" class="zoom" title="Click to open full size"><img src="img/hz_qiantang_cycle__amap.png" alt="钱塘江骑行 (Qiantang River Cycle Route), Hangzhou - Amap zh" loading="lazy"></a><figcaption>Amap zh</figcaption></figure>
+    <figure class="tile"><a href="img/hz_qiantang_cycle__amap_en.png" class="zoom" title="Click to open full size"><img src="img/hz_qiantang_cycle__amap_en.png" alt="钱塘江骑行 (Qiantang River Cycle Route), Hangzhou - Amap en" loading="lazy"></a><figcaption>Amap en</figcaption></figure>
+    <figure class="tile other"><a href="img/hz_qiantang_cycle__baidu.png" class="zoom" title="Click to open full size"><img src="img/hz_qiantang_cycle__baidu.png" alt="钱塘江骑行 (Qiantang River Cycle Route), Hangzhou - Baidu (other commercial)" loading="lazy"></a><figcaption>Baidu (other commercial)</figcaption></figure>
+    <figure class="tile other"><a href="img/hz_qiantang_cycle__tencent.png" class="zoom" title="Click to open full size"><img src="img/hz_qiantang_cycle__tencent.png" alt="钱塘江骑行 (Qiantang River Cycle Route), Hangzhou - Tencent (other commercial)" loading="lazy"></a><figcaption>Tencent (other commercial)</figcaption></figure>
+    <figure class="tile other"><a href="img/hz_qiantang_cycle__google.png" class="zoom" title="Click to open full size"><img src="img/hz_qiantang_cycle__google.png" alt="钱塘江骑行 (Qiantang River Cycle Route), Hangzhou - Google (other commercial)" loading="lazy"></a><figcaption>Google (other commercial)</figcaption></figure>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Caveats.</strong> matplotlib renders (OSM full, Overture) are diagnostic, with higher label density than a tuned style. Amap images are raster tiles with baked-in labels in GCJ-02 coordinates, so landmarks may sit slightly offset from other sources.</p>
+</footer>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Full size image"><img id="lightbox-img" alt=""></div>
+<script>
+(function () {
+  var box = document.getElementById('lightbox');
+  var img = document.getElementById('lightbox-img');
+  document.querySelectorAll('a.zoom').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      img.src = a.getAttribute('href');
+      img.alt = a.querySelector('img').alt;
+      box.classList.add('open');
+    });
+  });
+  box.addEventListener('click', function () { box.classList.remove('open'); img.src = ''; });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { box.classList.remove('open'); img.src = ''; }
+  });
+})();
+</script>
+</body>
+</html>
