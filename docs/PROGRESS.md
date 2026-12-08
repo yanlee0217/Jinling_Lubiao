@@ -18,3 +18,4 @@ Running record of choices, evidence and deviations (D-022, D-041).
 - Computed junctions: 7,367 in Nanjing; some names repeat (likely dual carriageways more than 25 m apart).
 - Tiles carry `buildings.height` (relevant to backlog B-001).
 - Toolchain choice: option A is provisionally kept; not final until HT-04 supplies streets, junctions and metro lines.
+- Facilities (raw OSM via Overpass, Nanjing eval bbox, REQ-MAP-05): 4,562 total — bus_stop 2,371; parking 1,081; metro_entrance 449; toilet 256; bike_rental 201; convenience 113; atm 50; pharmacy 36; drinking_water 5. 2,824 have a Chinese name, 131 an English name. Drinking water is very thin (5).
