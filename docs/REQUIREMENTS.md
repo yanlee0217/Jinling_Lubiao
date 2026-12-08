@@ -13,6 +13,12 @@ Status: lines marked **PROPOSED** carry numbers chosen by the spec writer from r
 | REQ-NET-01 | At runtime the app contacts only: own origin, Dexie Cloud, gateway, Open-Meteo (plus https image elements); any other request fails the e2e run | D-013 | E |
 | REQ-NET-02 | Tests abort when an origin or Dexie URL is a production value | D-042 | U |
 
+## Process
+
+| ID | Requirement | Decision | Verify |
+|---|---|---|---|
+| REQ-PROC-01 | `pnpm spec:lint` fails on a dangling `D-`/`REQ-` ID, on a requirement with no verification and on a test file that cites no requirement | D-043 | U |
+
 ## Coordinates
 
 | ID | Requirement | Decision | Verify |

@@ -4,6 +4,7 @@
   "packageManager": "pnpm@12.26.0",
   "engines": { "node": ">=26" },
   "scripts": {
+    "spec:lint": "node scripts/spec-lint.ts",
     "test": "pnpm -r --if-present test",
     "typecheck": "pnpm -r --if-present typecheck"
   },

@@ -1,0 +1,14 @@
+{
+  "name": "@lubiao/scripts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json",
+    "spec:lint": "node spec-lint.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11"
+  }
+}
