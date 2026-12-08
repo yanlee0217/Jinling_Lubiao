@@ -1,0 +1,23 @@
+# Local environment and secret files
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+dexie-cloud.key
+dexie-cloud.json
+ACCOUNTS.MD
+accounts.md
+/DESTINATIONS.MD
+/destinations.md
+/docs/DESTINATIONS.md
+/docs/destinations.md
+
+# Dependencies and generated output
+node_modules/
+dist/
+.wrangler/
+coverage/
+
+# Executor scratch
+.superpowers/
