@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="hand-authored" xmlns="http://www.topografix.com/GPX/1/1">
+  <trk><name>street-walk (Xinjiekou, WGS-84)</name><trkseg>
+    <trkpt lat="32.04140" lon="118.78450"><time>2026-12-10T08:00:00Z</time></trkpt>
+    <trkpt lat="32.04140" lon="118.78550"><time>2026-12-10T08:01:00Z</time></trkpt>
+    <trkpt lat="32.04140" lon="118.78650"><time>2026-12-10T08:02:00Z</time></trkpt>
+  </trkseg></trk>
+</gpx>
